@@ -1,0 +1,66 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: calculator\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos/calculator/issues\n"
+"POT-Creation-Date: 2026-11-06 21:53+0800\n"
+"PO-Revision-Date: 2026-12-03 21:16+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>\n"
+"Language-Team: Swedish\n"
+"Language: sv_SE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/ui/calculatorwindow.cpp cutefish-calculator.desktop
+msgid "Calculator"
+msgstr "Kalkylator"
+
+#: src/ui/calculatorwindow.cpp
+msgid "About Calculator"
+msgstr "Om Kalkylatorn"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Hide Calculator"
+msgstr "Dölj kalkylator"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Quit Calculator"
+msgstr "Avsluta kalkylatorn"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Edit"
+msgstr "Redigera"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Copy"
+msgstr "Kopiera"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Paste"
+msgstr "Klistra in"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Clear History"
+msgstr "Rensa historik"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Window"
+msgstr "Fönster"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Minimize"
+msgstr "Minimera"
+
+#: src/ui/calculatorwindow.cpp
+msgid "A simple calculator"
+msgstr "En enkel miniräknare"
+
+#: cutefish-calculator.desktop
+msgid "Perform calculations"
+msgstr "Utför beräkningar"
+
+#: cutefish-calculator.desktop
+msgid "Math;Arithmetic;"
+msgstr "Matematik;Aritmetik;"
