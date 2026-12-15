@@ -5,6 +5,7 @@
 
 #include "colors.h"
 
+#include "base/i18n.h"
 #include "ui/icon.h"
 #include "ui/label.h"
 #include "ui/painter.h"
@@ -13,8 +14,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <span>
 
 using namespace cutefish::ui;
+using cutefish::i18n::tr;
+using cutefish::i18n::trNoop;
 
 static constexpr int kColumns = 4;
 static constexpr int kRows = 5;
@@ -32,6 +36,7 @@ struct KeyInfo
     const char* label;
     const char* glyph;
     KeypadButton::Kind kind;
+    const char* hint = nullptr;
 };
 
 } // namespace
@@ -59,6 +64,35 @@ static const KeyInfo kKeys[] = {
     {"=", nullptr, "equals", KeypadButton::Kind::Accent},
 };
 
+static constexpr auto kFunctionKey = KeypadButton::Kind::Operator;
+static const KeyInfo kScientificKeys[] = {
+    {"(", "(", nullptr, kFunctionKey, trNoop("Open Parenthesis")},
+    {")", ")", nullptr, kFunctionKey, trNoop("Close Parenthesis")},
+    {"±", "±", nullptr, kFunctionKey, trNoop("Change Sign")},
+    {"π", "π", nullptr, kFunctionKey, trNoop("Pi")},
+    {"e", "e", nullptr, kFunctionKey, trNoop("Euler’s Number")},
+    {"²", "x²", nullptr, kFunctionKey, trNoop("Square")},
+    {"³", "x³", nullptr, kFunctionKey, trNoop("Cube")},
+    {"^", "xʸ", nullptr, kFunctionKey, trNoop("Raise to a Power")},
+    {"sqrt", "√x", nullptr, kFunctionKey, trNoop("Square Root")},
+    {"cbrt", "∛x", nullptr, kFunctionKey, trNoop("Cube Root")},
+    {"inv", "1/x", nullptr, kFunctionKey, trNoop("Reciprocal")},
+    {"!", "x!", nullptr, kFunctionKey, trNoop("Factorial")},
+    {"pow10", "10ˣ", nullptr, kFunctionKey, trNoop("Power of Ten")},
+    {"exp", "eˣ", nullptr, kFunctionKey, trNoop("Exponential")},
+    {"EE", "EE", nullptr, kFunctionKey, trNoop("Enter Exponent")},
+    {"sin", "sin", nullptr, kFunctionKey, trNoop("Sine")},
+    {"cos", "cos", nullptr, kFunctionKey, trNoop("Cosine")},
+    {"tan", "tan", nullptr, kFunctionKey, trNoop("Tangent")},
+    {"ln", "ln", nullptr, kFunctionKey, trNoop("Natural Logarithm")},
+    {"log", "log", nullptr, kFunctionKey, trNoop("Base-10 Logarithm")},
+    {"asin", "sin⁻¹", nullptr, kFunctionKey, trNoop("Inverse Sine")},
+    {"acos", "cos⁻¹", nullptr, kFunctionKey, trNoop("Inverse Cosine")},
+    {"atan", "tan⁻¹", nullptr, kFunctionKey, trNoop("Inverse Tangent")},
+    {"abs", "|x|", nullptr, kFunctionKey, trNoop("Absolute Value")},
+    {"ANGLE", "Deg", nullptr, kFunctionKey, trNoop("Switch Between Degrees and Radians")},
+};
+
 // The accent shows only while the window is active, as the window controls'.
 static bool isWindowActive(const View* view)
 {
@@ -66,9 +100,9 @@ static bool isWindowActive(const View* view)
     return !window || window->isActive();
 }
 
-static double diameterForWidth(double width)
+static double diameterForWidth(double width, int columns)
 {
-    return width / (kColumns + (kColumns - 1) * kKeySpacing + 2 * kKeypadMargin);
+    return width / (columns + (columns - 1) * kKeySpacing + 2 * kKeypadMargin);
 }
 
 static double diameterForHeight(double height)
@@ -96,7 +130,12 @@ void KeypadButton::layout()
 {
     const double height = geometry().height;
     if (m_label) {
-        m_label->setFontSize(std::round(height * 0.36));
+        double fontSize = std::round(height * 0.36);
+        m_label->setFontSize(fontSize);
+        if (const double textWidth = m_label->sizeHint().width; textWidth > geometry().width * 0.76) {
+            fontSize = std::floor(fontSize * geometry().width * 0.76 / textWidth);
+            m_label->setFontSize(std::max(1.0, fontSize));
+        }
         m_label->setGeometry(localRect());
     }
     if (m_icon) {
@@ -196,20 +235,48 @@ void KeypadButton::pointerRelease(const PointerEvent& event)
         onClicked();
 }
 
-Keypad::Keypad()
+Keypad::Keypad(Layout layout)
+    : m_columns(layout == Layout::Basic ? kColumns : 5)
 {
-    for (const KeyInfo& info : kKeys) {
+    const std::span<const KeyInfo> keys = layout == Layout::Basic ? std::span<const KeyInfo>(kKeys)
+                                                                 : std::span<const KeyInfo>(kScientificKeys);
+    for (const KeyInfo& info : keys) {
         const std::string key = info.key;
         KeypadButton* button = addChild<KeypadButton>(info.label ? info.label : "", info.kind,
                                                       info.glyph ? info.glyph : "");
         button->setName("key:" + key);
-        button->onClicked = [this, key] {
+        const size_t index = m_keys.size();
+        button->onClicked = [this, index] {
             if (onPressed)
-                onPressed(key);
+                onPressed(m_keys[index]);
         };
         m_buttons.push_back(button);
         m_keys.push_back(key);
     }
+    retranslate();
+}
+
+void Keypad::setConversionMode(bool enabled)
+{
+    if (m_conversionMode == enabled)
+        return;
+    KeypadButton* sign = button(enabled ? "00" : "±");
+    const auto index = std::ranges::find(m_buttons, sign) - m_buttons.begin();
+    m_keys[index] = enabled ? "±" : "00";
+    sign->setName("key:" + m_keys[index]);
+    sign->setText(m_keys[index]);
+    m_conversionMode = enabled;
+    retranslate();
+}
+
+void Keypad::retranslate()
+{
+    if (m_columns == kColumns) {
+        button(m_conversionMode ? "±" : "00")->setToolTip(m_conversionMode ? tr("Change Sign") : "");
+        return;
+    }
+    for (const KeyInfo& key : kScientificKeys)
+        button(key.key)->setToolTip(tr(key.hint));
 }
 
 KeypadButton* Keypad::button(const std::string& key) const
@@ -223,7 +290,7 @@ KeypadButton* Keypad::button(const std::string& key) const
 
 double Keypad::fittingHeight(double width)
 {
-    return diameterForWidth(width) * (kRows + (kRows - 1) * kKeySpacing + 2 * kKeypadMargin);
+    return diameterForWidth(width, kColumns) * (kRows + (kRows - 1) * kKeySpacing + 2 * kKeypadMargin);
 }
 
 void Keypad::layout()
@@ -231,15 +298,15 @@ void Keypad::layout()
     // Positions are fractional; the plates snap to the device grid as they paint.
     const double width = geometry().width;
     const double height = geometry().height;
-    const double diameter = std::max(0.0, std::min(diameterForWidth(width), diameterForHeight(height)));
+    const double diameter = std::max(0.0, std::min(diameterForWidth(width, m_columns), diameterForHeight(height)));
     const double pitch = diameter * (1 + kKeySpacing);
-    const double gridWidth = kColumns * diameter + (kColumns - 1) * diameter * kKeySpacing;
+    const double gridWidth = m_columns * diameter + (m_columns - 1) * diameter * kKeySpacing;
     const double gridHeight = kRows * diameter + (kRows - 1) * diameter * kKeySpacing;
     const double x = (width - gridWidth) / 2;
     const double y = (height - gridHeight) / 2;
     for (size_t i = 0; i < m_buttons.size(); ++i) {
-        const int column = int(i) % kColumns;
-        const int row = int(i) / kColumns;
+        const int column = int(i) % m_columns;
+        const int row = int(i) / m_columns;
         m_buttons[i]->setGeometry({x + column * pitch, y + row * pitch, diameter, diameter});
     }
 }

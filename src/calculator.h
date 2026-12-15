@@ -34,6 +34,13 @@ public:
     // Keys that do nothing there are ignored.
     void press(std::string_view key);
     const std::string& expression() const { return m_expression; }
+    void setScientificKeys(bool enabled) { m_scientificKeys = enabled; }
+    void setAngleUnit(Evaluator::AngleUnit unit) { m_evaluator.setAngleUnit(unit); }
+
+    // For the scientific and conversion displays, pasted expressions replace the input.
+    void pasteExpression(std::string text);
+    Evaluator::Result preview() const;
+    void setValue(const Decimal& value);
 
     // The result as shown, or nothing when the expression has none. Adds
     // "expression = result" to the history unless the two are the same. An
@@ -46,17 +53,25 @@ public:
     void clearHistory();
 
     static std::string format(const Decimal& value);
+    static std::string formatCompact(const Decimal& value);
 
     // The text without its last character, however many bytes it takes.
     static std::string backspace(const std::string& text);
 
 private:
+    Evaluator::Result evaluateEntry(Evaluator& evaluator) const;
+    void insert(size_t position, std::string_view text);
+    void erase(size_t position, size_t length);
+
     std::string m_expression;
     // The expression is the result of the last =.
     bool m_showingResult = false;
+    bool m_scientificKeys = false;
     Evaluator m_evaluator;
     Evaluator::Result m_lastResult;
     std::vector<std::string> m_history;
     // The last result as shown, and so as it starts an expression that goes on from it.
     std::string m_shownResult;
+    // The unchanged occurrence of the previous answer in the expression being edited.
+    std::optional<size_t> m_answerOffset;
 };

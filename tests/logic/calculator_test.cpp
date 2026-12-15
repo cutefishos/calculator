@@ -145,3 +145,24 @@ TEST(CalculatorTest, ClearKey)
     calculator.press(Calculator::Clear);
     EXPECT_TRUE(calculator.history().empty());
 }
+
+TEST(CalculatorTest, ScientificKeyEntryAndPrecision)
+{
+    Calculator calculator;
+    calculator.setScientificKeys(true);
+    for (const std::string_view key : {"1", "÷", "3", "=", "inv", "="})
+        calculator.press(key);
+    EXPECT_EQ(calculator.expression(), "3");
+    calculator.press(Calculator::Clear);
+    for (const std::string_view key : {"1", "EE", "−", "9", "=", "×", "1", "EE", "9", "="})
+        calculator.press(key);
+    EXPECT_EQ(calculator.expression(), "1");
+    calculator.press(Calculator::Clear);
+    for (const std::string_view key : {"2", "^", "−", "3", "="})
+        calculator.press(key);
+    EXPECT_EQ(calculator.expression(), "0.125");
+    calculator.press(Calculator::Clear);
+    for (const std::string_view key : {"±", "4", "²", "="})
+        calculator.press(key);
+    EXPECT_EQ(calculator.expression(), "16");
+}

@@ -4,10 +4,11 @@
 find_package(GTest REQUIRED)
 include(GoogleTest)
 
-# The model alone: no toolkit, so no window can come in.
+# The model alone, without the UI toolkit.
 add_executable(calculator-logic-tests
     logic/main.cpp
     logic/calculator_test.cpp
+    logic/converter_test.cpp
     logic/decimal_test.cpp
     logic/evaluator_test.cpp
 )

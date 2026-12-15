@@ -34,6 +34,7 @@ enum class CalculatorColor : uint16_t {
     KeyShadow,
     // The glow under the = key.
     AccentKeyShadow,
+    ConversionPanel,
 };
 
 void addCalculatorColors(cutefish::ui::ColorMixer& mixer, const cutefish::ui::Theme& theme);

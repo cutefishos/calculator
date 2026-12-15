@@ -69,7 +69,11 @@ public:
     static constexpr const char* Clear = Calculator::Clear.data();
     static constexpr const char* Backspace = Calculator::Backspace.data();
 
-    Keypad();
+    enum class Layout { Basic, Scientific };
+    explicit Keypad(Layout layout = Layout::Basic);
+
+    void setConversionMode(bool enabled);
+    void retranslate();
 
     // The height that fits keys as large as the width allows.
     static double fittingHeight(double width);
@@ -86,4 +90,6 @@ protected:
 private:
     std::vector<KeypadButton*> m_buttons;
     std::vector<std::string> m_keys;
+    int m_columns;
+    bool m_conversionMode = false;
 };
