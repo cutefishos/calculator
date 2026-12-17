@@ -8,9 +8,7 @@
 #include <optional>
 #include <string_view>
 
-// Evaluates what the keypad types: numbers, + − × ÷ and %, as in
-// "200 + 10%" or "1.5 × -2". × and ÷ come before + and −; a sign may
-// stand before a number. "ans" is the last result.
+// Evaluates arithmetic and scientific expressions. "ans" is the last result.
 //
 // x% is x / 100, except as the right side of + and −, where a ± b% adds or
 // takes away b percent of a.
@@ -23,9 +21,13 @@ public:
         Empty,
         Syntax,
         DivisionByZero,
+        Domain,
         // A magnitude of 10^1000 or more.
         Overflow,
     };
+
+    enum class Syntax { Basic, Scientific };
+    enum class AngleUnit { Degrees, Radians };
 
     struct Result
     {
@@ -36,7 +38,9 @@ public:
     };
 
     // Sets ans on success.
-    Result evaluate(std::string_view expression);
+    Result evaluate(std::string_view expression, Syntax syntax = Syntax::Basic);
+    void setAngleUnit(AngleUnit unit) { m_angleUnit = unit; }
+    void setAns(const Decimal& value) { m_ans = value; }
 
     const Decimal& ans() const { return m_ans; }
 
@@ -44,4 +48,5 @@ private:
     struct Parser;
 
     Decimal m_ans;
+    AngleUnit m_angleUnit = AngleUnit::Degrees;
 };

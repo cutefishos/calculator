@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Reion Wong <reionwong@gmail.com>
 // SPDX-License-Identifier: BSD-3-Clause
 
-// Renders the window headless with a few calculations, with its layout:
+// Renders the calculator modes headlessly and saves the Basic layout:
 //   calculator-capture DIR [SCALE [dark]]
 #include "calculatorwindow.h"
 #include "icons.h"
@@ -46,5 +46,15 @@ int main(int argc, char** argv)
         window.press(key);
     window.window().grab().savePng(name + ".png");
     std::ofstream(name + ".txt") << window.window().layoutDump();
+
+    const std::string themeSuffix = dark ? "-dark" : "";
+    window.setMode(CalculatorWindow::Mode::Scientific);
+    window.paste("sin(30)+sqrt(9)");
+    window.press("=");
+    window.window().grab().savePng(directory + "/calculator-scientific" + themeSuffix + ".png");
+
+    window.setMode(CalculatorWindow::Mode::Convert);
+    window.paste("1500");
+    window.window().grab().savePng(directory + "/calculator-convert" + themeSuffix + ".png");
     return 0;
 }
