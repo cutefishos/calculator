@@ -1,0 +1,65 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: cutefish-calculator\n"
+"Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
+"POT-Creation-Date: 2026-11-06 21:53+0800\n"
+"PO-Revision-Date: 2026-12-28 20:26+0530\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ml\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/ui/calculatorwindow.cpp cutefish-calculator.desktop
+msgid "Calculator"
+msgstr "കാൽക്കുലേറ്റർ"
+
+#: src/ui/calculatorwindow.cpp
+msgid "About Calculator"
+msgstr "കാൽക്കുലേറ്ററിനെക്കുറിച്ച്"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Hide Calculator"
+msgstr "കാൽക്കുലേറ്റർ മറയ്ക്കുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Quit Calculator"
+msgstr "കാൽക്കുലേറ്റർ അടയ്ക്കുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Edit"
+msgstr "തിരുത്തുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Copy"
+msgstr "പകർത്തുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Paste"
+msgstr "ഒട്ടിക്കുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Clear History"
+msgstr "ചരിത്രം മായ്ക്കുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Window"
+msgstr "വിൻഡോ"
+
+#: src/ui/calculatorwindow.cpp
+msgid "Minimize"
+msgstr "ചെറുതാക്കുക"
+
+#: src/ui/calculatorwindow.cpp
+msgid "A simple calculator"
+msgstr "ലളിതമായ കാൽക്കുലേറ്റർ"
+
+#: cutefish-calculator.desktop
+msgid "Perform calculations"
+msgstr "കണക്കുകൂട്ടലുകൾ നടത്തുക"
+
+#: cutefish-calculator.desktop
+msgid "Math;Arithmetic;"
+msgstr "ഗണിതം;അങ്കഗണിതം;"
