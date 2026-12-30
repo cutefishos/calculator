@@ -75,12 +75,17 @@ public:
     int64_t adjustedExponent() const;
     const Natural& coefficient() const { return m_coefficient; }
     int64_t exponent() const { return m_exponent; }
+    // A floating-point estimate. Construct the reverse from finite values only.
+    double toDouble() const;
+    static Decimal fromDouble(double value);
+    Decimal abs() const { return m_negative ? -(*this) : *this; }
 
     // Plain digits, as many as there are; no exponent.
     std::string toString() const;
     // At most the given decimals, rounded half away from zero, trailing zeros
     // and a bare point dropped; never "-0".
     std::string toFixed(int decimals) const;
+    std::string toScientific(int digits) const;
 
     Decimal operator-() const;
     std::strong_ordering operator<=>(const Decimal& other) const;

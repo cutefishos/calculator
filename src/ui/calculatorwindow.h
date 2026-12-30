@@ -16,6 +16,7 @@
 class ExpressionField;
 class HistoryView;
 class Keypad;
+class KeypadButton;
 
 namespace cutefish::ui {
 class AboutDialog;
@@ -30,22 +31,25 @@ public:
     static constexpr double HeaderHeight = 40;
     static constexpr double Width = 280;
     static constexpr double ExpressionHeight = 40;
+    enum class Mode { Basic, Scientific, Convert };
 
     // Fixed: the history's visible rows, the expression and the keypad at the width.
-    static cutefish::ui::SizeF size();
+    static cutefish::ui::SizeF size(Mode mode = Mode::Basic);
 
     CalculatorWindow();
     ~CalculatorWindow();
 
     cutefish::ui::Window& window() { return m_window; }
     Calculator& calculator() { return m_calculator; }
+    void setMode(Mode mode);
+    Mode mode() const { return m_mode; }
 
     // What a keypad key does to the expression; Keypad::Backspace for the glyph key.
     void press(const std::string& key);
-    // The expression as shown, to the clipboard.
+    // The displayed expression or the converted result, to the clipboard.
     void copy();
-    // Text as if typed: the characters the keypad has, by the same rules; the
-    // rest, commas among them, as thousands separators usually are, skipped.
+    // In Basic, plays the supported keys, skipping other characters. In the
+    // other modes, the pasted expression replaces the current entry.
     void paste(const std::string& text);
     void pasteClipboard();
     void clearHistory();
@@ -64,11 +68,21 @@ private:
     void releaseKeys();
     // After the expression or the history changed.
     void update();
+    void updateConversion();
+    void swapUnits();
+    void setAngleUnit(Evaluator::AngleUnit unit);
+    Calculator& activeCalculator();
+    KeypadButton* visibleButton(const std::string& key) const;
     void buildMainMenu();
     void openAbout();
     void retranslate();
 
     Calculator m_calculator;
+    Calculator m_conversion;
+    Mode m_mode = Mode::Basic;
+    Evaluator::AngleUnit m_angleUnit = Evaluator::AngleUnit::Degrees;
+    bool m_hasOpenedConverter = false;
+    std::optional<Decimal> m_converted;
     cutefish::ui::Window m_window;
     Root* m_root;
     std::unique_ptr<cutefish::ui::Menu> m_mainMenu;

@@ -135,3 +135,47 @@ TEST(EvaluatorTest, Ans)
     EXPECT_EQ(shown(evaluator, "ans+1"), "2");
     EXPECT_EQ(evaluator.ans().toString(), "2");
 }
+
+TEST(EvaluatorTest, ScientificExpressions)
+{
+    Evaluator evaluator;
+    const auto evaluate = [&](std::string_view expression) {
+        return evaluator.evaluate(expression, Evaluator::Syntax::Scientific);
+    };
+    const std::vector<std::pair<const char*, const char*>> cases{
+        {"(2+3)^2", "25"}, {"2^3^2", "512"}, {"2^-3", "0.125"}, {"-3^2", "-9"},
+        {"(-3)²", "9"}, {"0!", "1"}, {"5!", "120"}, {"3!²", "36"},
+        {"√", nullptr}, {"2(3+4)", "14"}, {"5÷(0)", nullptr},
+        {"sqrt(144)", "12"}, {"cbrt(-27)", "-3"}, {"1.2e-3*1000", "1.2"},
+        {"sin(30)", "0.5"}, {"cos(-60)", "0.5"}, {"cos(360000000000000000000090)", "0"},
+        {"asin(0.5)", "30"}, {"acos(-1)", "180"}, {"atan(1)", "45"},
+        {"ln(e)", "1"}, {"log(1e15)", "15"}, {"log2(1024)", "10"},
+        {"2^-10000", "0"},
+    };
+    for (const auto& [expression, expected] : cases) {
+        const auto result = evaluate(expression);
+        if (expected) {
+            ASSERT_TRUE(result.value) << expression;
+            EXPECT_EQ(Calculator::formatCompact(*result.value), expected) << expression;
+        } else {
+            EXPECT_FALSE(result.value) << expression;
+        }
+    }
+    EXPECT_EQ(evaluate("tan(90)").error, Error::Domain);
+    EXPECT_EQ(evaluate("sqrt(-1)").error, Error::Domain);
+    EXPECT_EQ(evaluate("log(0)").error, Error::Domain);
+    EXPECT_EQ(evaluate("(-1)^(0.5)").error, Error::Domain);
+    EXPECT_EQ(evaluate("1.5!").error, Error::Domain);
+    EXPECT_EQ(evaluate("450!").error, Error::Overflow);
+    EXPECT_EQ(evaluate("10^1000").error, Error::Overflow);
+    EXPECT_EQ(evaluate(std::string(150, '(') + "1" + std::string(150, ')')).error, Error::Syntax);
+    EXPECT_EQ(evaluate("0^-1").error, Error::DivisionByZero);
+
+    evaluator.setAngleUnit(Evaluator::AngleUnit::Radians);
+    EXPECT_EQ(evaluate("sin(pi)").value, Decimal());
+    EXPECT_EQ(evaluate("cos(pi)").value, Decimal(-1));
+    EXPECT_EQ(evaluate("tan(pi/2)").error, Error::Domain);
+    const auto tiny = evaluate("ln(1.00000000000000000000000001)");
+    ASSERT_TRUE(tiny.value);
+    EXPECT_EQ(Calculator::formatCompact(*tiny.value), "1e-26");
+}

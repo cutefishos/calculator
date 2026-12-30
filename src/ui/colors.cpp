@@ -34,4 +34,5 @@ void addCalculatorColors(ColorMixer& mixer, const Theme& theme)
 
     mixer[CalculatorColor::KeyShadow] = dark ? Color::rgb(0x000000).withAlpha(0) : Color::rgb(0x000000).withAlpha(0.07);
     mixer[CalculatorColor::AccentKeyShadow] = withAlpha(ColorId::Highlight, dark ? 0.3 : 0.35);
+    mixer[CalculatorColor::ConversionPanel] = dark ? Color::rgb(0x202020) : Color::rgb(0xF6F6F6);
 }

@@ -4,6 +4,8 @@
 #include "decimal.h"
 
 #include <algorithm>
+#include <charconv>
+#include <cmath>
 #include <cstdio>
 
 static constexpr uint32_t kPowersOfTen[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000};
@@ -388,6 +390,35 @@ std::string Decimal::toString() const
 std::string Decimal::toFixed(int decimals) const
 {
     return roundedToDecimals(decimals).toString();
+}
+
+std::string Decimal::toScientific(int digits) const
+{
+    if (isZero())
+        return "0";
+    const Decimal value = rounded(digits);
+    const std::string coefficient = value.m_coefficient.toString();
+    const int64_t exponent = value.adjustedExponent();
+    return (value.isNegative() ? "-" : "") + placePoint(coefficient, 1 - int64_t(coefficient.size()))
+        + "e" + (exponent >= 0 ? "+" : "") + std::to_string(exponent);
+}
+
+double Decimal::toDouble() const
+{
+    const std::string text = toScientific(17);
+    double value = 0;
+    if (std::from_chars(text.data(), text.data() + text.size(), value).ec == std::errc::result_out_of_range) {
+        if (adjustedExponent() >= 0)
+            value = isNegative() ? -HUGE_VAL : HUGE_VAL;
+    }
+    return value;
+}
+
+Decimal Decimal::fromDouble(double value)
+{
+    char buffer[32];
+    const auto result = std::to_chars(buffer, buffer + sizeof(buffer), value, std::chars_format::scientific);
+    return *parse(std::string_view(buffer, result.ptr));
 }
 
 Decimal Decimal::operator-() const

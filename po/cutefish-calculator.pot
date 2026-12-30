@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: cutefish-calculator\n"
 "Report-Msgid-Bugs-To: https://github.com/cutefishos\n"
-"POT-Creation-Date: 2026-11-06 21:53+0800\n"
+"POT-Creation-Date: 2026-12-15 18:19-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -11,6 +11,538 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: src/converter.cpp
+msgid "Megabytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Gigabytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Bits"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Bytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilobits"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Megabits"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Gigabits"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilobytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Terabytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Petabytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kibibytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Mebibytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Gibibytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Tebibytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pebibytes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Knots"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilometers per hour"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Miles per hour"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Meters per second"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Feet per second"
+msgstr ""
+
+#: src/converter.cpp src/ui/calculatorwindow.cpp
+msgid "Degrees"
+msgstr ""
+
+#: src/converter.cpp src/ui/calculatorwindow.cpp
+msgid "Radians"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Gradians"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Turns"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Arcminutes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Arcseconds"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square meters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square feet"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square centimeters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square kilometers"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square inches"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square yards"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Square miles"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Hectares"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Acres"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Joules"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Calories"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilojoules"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilocalories"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Watt-hours"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilowatt-hours"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Electronvolts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Newtons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pounds-force"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilonewtons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilograms-force"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Hertz"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilohertz"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Megahertz"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Gigahertz"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Revolutions per minute"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Meters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Feet"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Nanometers"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Micrometers"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Millimeters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Centimeters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilometers"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Inches"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Yards"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Miles"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Nautical miles"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilograms"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pounds"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Micrograms"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Milligrams"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Grams"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Metric tons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Ounces"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Stones"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US short tons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Imperial long tons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Watts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilowatts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Milliwatts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Megawatts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Mechanical horsepower"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Metric horsepower"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kilopascals"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pounds per square inch"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pascals"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Hectopascals"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Bars"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Millibars"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Standard atmospheres"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Torr"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Celsius"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Fahrenheit"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Kelvin"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Rankine"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Minutes"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Seconds"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Milliseconds"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Microseconds"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Hours"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Days"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Weeks"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Liters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US gallons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Milliliters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Cubic meters"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Cubic inches"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Cubic feet"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US teaspoons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US tablespoons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US fluid ounces"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US cups"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Metric cups"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US pints"
+msgstr ""
+
+#: src/converter.cpp
+msgid "US quarts"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Imperial fluid ounces"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Imperial pints"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Imperial gallons"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Data Storage"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Speed"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Angle"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Area"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Energy"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Force"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Frequency"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Length"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Mass"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Power"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Pressure"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Temperature"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Time"
+msgstr ""
+
+#: src/converter.cpp
+msgid "Volume"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Check the expression"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Cannot divide by zero"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Undefined for this value"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Result is out of range"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Deg"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Rad"
+msgstr ""
 
 #: src/ui/calculatorwindow.cpp cutefish-calculator.desktop
 msgid "Calculator"
@@ -45,6 +577,26 @@ msgid "Clear History"
 msgstr ""
 
 #: src/ui/calculatorwindow.cpp
+msgid "View"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Basic"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Scientific"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Convert"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Angle Unit"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
 msgid "Window"
 msgstr ""
 
@@ -53,7 +605,137 @@ msgid "Minimize"
 msgstr ""
 
 #: src/ui/calculatorwindow.cpp
-msgid "A simple calculator"
+msgid "Basic and scientific calculations and unit conversions"
+msgstr ""
+
+#: src/ui/calculatorwindow.cpp
+msgid "Calculator Mode"
+msgstr ""
+
+#. TRANSLATORS: Keep the unit symbol first so it fits in the unit picker.
+#: src/ui/conversionview.cpp
+#, python-brace-format
+msgid "{symbol} — {unit}"
+msgstr ""
+
+#: src/ui/conversionview.cpp
+msgid "Unit Category"
+msgstr ""
+
+#: src/ui/conversionview.cpp
+msgid "From"
+msgstr ""
+
+#: src/ui/conversionview.cpp
+msgid "To"
+msgstr ""
+
+#: src/ui/conversionview.cpp
+msgid "Swap"
+msgstr ""
+
+#: src/ui/conversionview.cpp
+msgid "Swap Units"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Open Parenthesis"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Close Parenthesis"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Change Sign"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Pi"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Euler’s Number"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Square"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Cube"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Raise to a Power"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Square Root"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Cube Root"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Reciprocal"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Factorial"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Power of Ten"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Exponential"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Enter Exponent"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Sine"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Cosine"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Tangent"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Natural Logarithm"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Base-10 Logarithm"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Inverse Sine"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Inverse Cosine"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Inverse Tangent"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Absolute Value"
+msgstr ""
+
+#: src/ui/keypad.cpp
+msgid "Switch Between Degrees and Radians"
 msgstr ""
 
 #: cutefish-calculator.desktop

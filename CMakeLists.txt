@@ -15,10 +15,13 @@ find_package(CutefishToolkit REQUIRED)
 
 add_library(calculator-engine STATIC
     src/calculator.cpp
+    src/converter.cpp
     src/decimal.cpp
     src/evaluator.cpp
+    src/mathfunctions.cpp
 )
 target_include_directories(calculator-engine PUBLIC src)
+target_link_libraries(calculator-engine PRIVATE Cutefish::ToolkitBase)
 
 # The glyphs, built in.
 file(GLOB CALCULATOR_ICONS CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/icons/*.svg)
@@ -34,6 +37,7 @@ add_custom_command(OUTPUT ${CALCULATOR_EMBEDDED}
 add_library(calculator-ui STATIC
     src/ui/calculatorwindow.cpp
     src/ui/colors.cpp
+    src/ui/conversionview.cpp
     src/ui/expressionfield.cpp
     src/ui/historyview.cpp
     src/ui/keypad.cpp
